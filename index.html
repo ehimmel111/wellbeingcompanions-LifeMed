@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>花托心理保養空間｜生活型態自我檢測</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+  :root {
+    --bg: #F5EFE4;
+    --bg-soft: #FAF6EE;
+    --card: #FFFCF5;
+    --ink: #3C342B;
+    --ink-soft: #6E6358;
+    --line: #E6DCC8;
+    --accent: #B98856;
+    --accent-deep: #8E6235;
+    --accent-soft: #E9D4B7;
+    --green: #4CAF50;
+    --yellow: #FFC42E;
+    --orange: #FF8A3D;
+    --red: #E63946;
+    --green-soft: #E6F4E7;
+    --yellow-soft: #FFF4D1;
+    --orange-soft: #FFE4D1;
+    --red-soft: #FCE2E4;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 100px; }
+
+  /* 開場頁 */
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 36px 24px;
+    box-shadow: 0 4px 24px rgba(140, 110, 70, 0.06);
+  }
+  .hero h1 {
+    font-size: 30px;
+    margin: 0 0 6px;
+    letter-spacing: 1px;
+    color: var(--accent-deep);
+  }
+  .hero .sub {
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+  .hero h2 {
+    font-size: 22px;
+    margin: 24px 0 14px;
+    color: var(--ink);
+  }
+  .hero p { margin: 10px 0; color: var(--ink); font-size: 16px; }
+
+  .privacy-box {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 24px 0 30px;
+    font-size: 14.5px;
+    color: var(--accent-deep);
+  }
+  .privacy-box strong { color: var(--accent-deep); }
+
+  .meta {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 22px 0 30px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+  .meta span {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 18px 36px;
+    border-radius: 999px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all .2s;
+    font-family: inherit;
+    min-height: 54px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    box-shadow: 0 4px 14px rgba(185, 136, 86, 0.3);
+  }
+  .btn:hover { background: var(--accent-deep); transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px); box-shadow: 0 2px 8px rgba(185, 136, 86, 0.3); }
+  .btn.ghost {
+    background: #fff;
+    color: var(--accent-deep);
+    border: 1.5px solid var(--accent);
+    box-shadow: none;
+  }
+  .btn.ghost:hover { background: var(--accent-soft); }
+
+  /* 問卷 */
+  .pillar {
+    margin-top: 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px 20px;
+    box-shadow: 0 2px 14px rgba(140, 110, 70, 0.04);
+  }
+  .pillar-title {
+    font-size: 19px;
+    color: var(--accent-deep);
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .pillar-title .en {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    letter-spacing: 1px;
+    font-weight: normal;
+    margin-left: 6px;
+  }
+
+  .q {
+    margin-bottom: 28px;
+    padding-top: 6px;
+  }
+  .q-stem {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .q-hint {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 16px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg-soft);
+    cursor: pointer;
+    transition: all .15s;
+    font-size: 15.5px;
+    line-height: 1.5;
+    min-height: 56px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+  }
+  .opt:hover { border-color: var(--accent); background: #fff; }
+  .opt:active { transform: scale(0.985); }
+  .opt input {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .opt span { flex: 1; }
+  .opt.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 2px 8px rgba(185, 136, 86, 0.15);
+  }
+
+  /* 進度條 */
+  .progress-bar {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    padding: 14px 0 12px;
+    z-index: 20;
+    margin: 0 -18px 0;
+    padding-left: 18px;
+    padding-right: 18px;
+    box-shadow: 0 4px 12px rgba(245, 239, 228, 0.8);
+  }
+  .progress-bar-inner {
+    height: 8px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--accent), var(--accent-deep));
+    transition: width .3s;
+    width: 0%;
+  }
+  .progress-text {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-top: 6px;
+    text-align: right;
+  }
+
+  /* 提交按鈕 */
+  .submit-row {
+    margin-top: 36px;
+    text-align: center;
+    padding: 0 4px;
+  }
+  .submit-row .btn {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px 28px;
+    font-size: 18px;
+  }
+  .submit-warn {
+    color: var(--red);
+    font-size: 14px;
+    margin-top: 12px;
+    min-height: 20px;
+  }
+
+  /* 結果頁 */
+  .result-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 36px 30px;
+    margin-top: 24px;
+    box-shadow: 0 4px 24px rgba(140, 110, 70, 0.06);
+  }
+  .result-card h2 {
+    color: var(--accent-deep);
+    margin: 0 0 6px;
+  }
+  .result-card .total {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--accent-deep);
+    line-height: 1.2;
+    margin: 14px 0 4px;
+  }
+  .result-card .total-label {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  .result-status {
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 16px 18px;
+    color: var(--accent-deep);
+    font-size: 15px;
+    margin: 18px 0 28px;
+    line-height: 1.7;
+  }
+
+  .chart-box {
+    background: var(--bg-soft);
+    border-radius: 16px;
+    padding: 18px;
+    margin: 20px 0 28px;
+    border: 1px solid var(--line);
+  }
+
+  .pillar-result {
+    border: 1px solid var(--line);
+    border-left-width: 6px;
+    border-radius: 14px;
+    padding: 18px 18px;
+    margin-bottom: 14px;
+    background: var(--bg-soft);
+  }
+  .pillar-result.lvl-green  { border-left-color: var(--green);  background: var(--green-soft); }
+  .pillar-result.lvl-yellow { border-left-color: var(--yellow); background: var(--yellow-soft); }
+  .pillar-result.lvl-orange { border-left-color: var(--orange); background: var(--orange-soft); }
+  .pillar-result.lvl-red    { border-left-color: var(--red);    background: var(--red-soft); }
+  .pillar-result-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .level-dot {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.9), 0 0 0 4px rgba(0,0,0,0.08);
+  }
+  .level-dot.green { background: var(--green); }
+  .level-dot.yellow { background: var(--yellow); }
+  .level-dot.orange { background: var(--orange); }
+  .level-dot.red { background: var(--red); }
+  .pillar-result-name {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 16px;
+  }
+  .pillar-result-score {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+  }
+  .pillar-result-score.lvl-green  { background: var(--green); }
+  .pillar-result-score.lvl-yellow { background: var(--yellow); color: #5a4a1a; }
+  .pillar-result-score.lvl-orange { background: var(--orange); }
+  .pillar-result-score.lvl-red    { background: var(--red); }
+  .pillar-result-feedback {
+    font-size: 14.5px;
+    color: var(--ink);
+    margin: 6px 0;
+  }
+  .pillar-result-action {
+    font-size: 14px;
+    color: var(--accent-deep);
+    background: #fff;
+    border-left: 3px solid var(--accent);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-top: 8px;
+  }
+
+  .alert-box {
+    background: #FBEEEA;
+    border: 1px solid #E5BFB5;
+    border-left: 4px solid var(--red);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 28px 0;
+    color: #6B362B;
+    line-height: 1.8;
+  }
+  .alert-box h3 {
+    margin: 0 0 8px;
+    color: var(--red);
+    font-size: 16px;
+  }
+  .alert-box ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+  }
+
+  .stage-box {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-top: 20px;
+  }
+  .stage-box h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    color: var(--accent-deep);
+  }
+  .stage-box p {
+    margin: 6px 0;
+    font-size: 14.5px;
+  }
+
+  .actions-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 30px;
+  }
+  .actions-row .btn { flex: 1; min-width: 160px; max-width: 320px; }
+
+  .footer-note {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 13px;
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--line);
+    line-height: 1.7;
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 16px 14px 90px; }
+    .hero { padding: 28px 20px; }
+    .hero h1 { font-size: 24px; }
+    .hero h2 { font-size: 19px; }
+    .hero p { font-size: 15.5px; }
+    .pillar { padding: 20px 16px; }
+    .pillar-title { font-size: 17px; }
+    .q-stem { font-size: 16px; }
+    .q-hint { font-size: 13.5px; }
+    .opt { font-size: 15px; padding: 14px 14px; min-height: 54px; }
+    .opt input { width: 20px; height: 20px; }
+    .result-card { padding: 26px 18px; }
+    .result-card .total { font-size: 42px; }
+    .btn { padding: 16px 28px; font-size: 16px; min-height: 52px; }
+    .submit-row .btn { padding: 18px 24px; font-size: 17px; }
+    .meta { gap: 10px; font-size: 13px; }
+    .meta span { padding: 6px 12px; }
+    .privacy-box { padding: 14px 16px; font-size: 14px; }
+    .pillar-result-name { font-size: 15.5px; }
+  }
+
+  /* 小螢幕額外優化 */
+  @media (max-width: 380px) {
+    .pillar-result-head { flex-wrap: wrap; }
+    .pillar-result-score { margin-left: 28px; }
+    .meta { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ============ 開場頁 ============ -->
+  <section id="intro" class="hero">
+    <div class="sub">Well-being Companions</div>
+    <h1>花托心理保養空間</h1>
+
+    <div class="privacy-box">
+      <strong>🔒 不會收集任何資料</strong><br/>
+      這份檢測完全在你的瀏覽器中進行，<strong>不會儲存、不會上傳、不會傳送</strong>任何個人資料或作答內容。<br/>
+      請放心，這單純是為了讓你做一次自己的生活自我檢測。
+    </div>
+
+    <h2>生活型態自我檢測</h2>
+
+    <p>最近的你，還好嗎？</p>
+    <p>不是「還好啦」，</p>
+    <p>是真的對自己的身體與心理感到滿足的好。</p>
+    <p style="margin-top:18px;">這份檢測根據「生活型態醫學（Lifestyle Medicine）」的六大支柱設計</p>
+    <p>包含睡眠、壓力、營養、活動、社會連結、物質使用。</p>
+    <p>它是判斷「一個人的日常，正在把他帶往健康還是耗損」的六個核心面向。</p>
+    <p style="margin-top:18px;">不用美化，因為沒有正確答案。</p>
+    <p>請以「<strong>過去兩週</strong>」的真實狀態回答即可。</p>
+
+    <div class="meta">
+      <span>🕐 約 3–5 分鐘</span>
+      <span>📝 18 題 + 1 題附加</span>
+      <span>🌿 六大支柱</span>
+    </div>
+
+    <div style="text-align:center; margin-top:14px;">
+      <button class="btn" onclick="startQuiz()">開始檢測 →</button>
+    </div>
+  </section>
+
+  <!-- ============ 問卷頁 ============ -->
+  <section id="quiz" class="hidden">
+
+    <div class="progress-bar">
+      <div class="progress-bar-inner"><div class="progress-bar-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">0 / 19 題</div>
+    </div>
+
+    <!-- 支柱一 -->
+    <div class="pillar">
+      <div class="pillar-title">支柱一｜修復性睡眠<span class="en">Restorative Sleep</span></div>
+
+      <div class="q" data-qid="q1" data-pillar="sleep">
+        <div class="q-stem">Q1．過去兩週，你大概需要多久才能睡著？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q1" value="0"><span>通常 15 分鐘內就睡著</span></label>
+          <label class="opt"><input type="radio" name="q1" value="1"><span>15–30 分鐘</span></label>
+          <label class="opt"><input type="radio" name="q1" value="2"><span>30 分鐘到 1 小時</span></label>
+          <label class="opt"><input type="radio" name="q1" value="3"><span>超過 1 小時，或常常翻來覆去</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-qid="q2" data-pillar="sleep">
+        <div class="q-stem">Q2．早上醒來的時候，你身體的感覺通常是？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q2" value="0"><span>清醒、有精神，準備好開始一天</span></label>
+          <label class="opt"><input type="radio" name="q2" value="1"><span>還可以，但需要一點時間暖機</span></label>
+          <label class="opt"><input type="radio" name="q2" value="2"><span>疲倦，需要咖啡或刺激物才能動</span></label>
+          <label class="opt"><input type="radio" name="q2" value="3"><span>頭重、口乾、像沒睡一樣</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-qid="q3" data-pillar="sleep">
+        <div class="q-stem">Q3．過去兩週，你有沒有需要「一點輔助」才比較睡得著？</div>
+        <div class="q-hint">（包含：酒、安眠藥、褪黑激素、CBD、助眠飲品、特定影片或 ASMR 等）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q3" value="0"><span>沒有，自然就能睡</span></label>
+          <label class="opt"><input type="radio" name="q3" value="1"><span>偶爾，每週少於 2 次</span></label>
+          <label class="opt"><input type="radio" name="q3" value="2"><span>每週 3–5 次</span></label>
+          <label class="opt"><input type="radio" name="q3" value="3"><span>幾乎每天都需要</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 支柱二 -->
+    <div class="pillar">
+      <div class="pillar-title">支柱二｜壓力調節<span class="en">Stress Management</span></div>
+
+      <div class="q" data-qid="q4" data-pillar="stress">
+        <div class="q-stem">Q4．過去一個月，你有多常感覺壓力超出自己能負荷的範圍？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q4" value="0"><span>幾乎沒有</span></label>
+          <label class="opt"><input type="radio" name="q4" value="1"><span>偶爾，每月幾次</span></label>
+          <label class="opt"><input type="radio" name="q4" value="2"><span>每週都有 1–2 次</span></label>
+          <label class="opt"><input type="radio" name="q4" value="3"><span>幾乎每天</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-qid="q5" data-pillar="stress">
+        <div class="q-stem">Q5．當生活突然丟給你一件麻煩事（被插隊、加班、爭執、壞消息），你大概多久能讓自己平復下來？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q5" value="0"><span>幾分鐘內就能回到狀態</span></label>
+          <label class="opt"><input type="radio" name="q5" value="1"><span>半天到一天就能放下</span></label>
+          <label class="opt"><input type="radio" name="q5" value="2"><span>會卡住好幾天，反覆想</span></label>
+          <label class="opt"><input type="radio" name="q5" value="3"><span>一卡就是一週以上，甚至影響睡眠</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-qid="q6" data-pillar="stress">
+        <div class="q-stem">Q6．過去兩週，你有多常主動做「讓自己平靜」的事？</div>
+        <div class="q-hint">（例如：深呼吸、冥想、瑜珈、散步放空、寫日記、禱告等）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q6" value="0"><span>幾乎每天都會做</span></label>
+          <label class="opt"><input type="radio" name="q6" value="1"><span>每週 3–5 次</span></label>
+          <label class="opt"><input type="radio" name="q6" value="2"><span>每週 1–2 次</span></label>
+          <label class="opt"><input type="radio" name="q6" value="3"><span>幾乎沒有</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 支柱三 -->
+    <div class="pillar">
+      <div class="pillar-title">支柱三｜全食物蔬食營養<span class="en">Nutrition</span></div>
+
+      <div class="q" data-qid="q7" data-pillar="nutrition">
+        <div class="q-stem">Q7．平均一天，你大概吃到幾份「蔬菜 + 水果」？</div>
+        <div class="q-hint">（一份 ≈ 一個拳頭大小，或半碗熟蔬菜）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q7" value="0"><span>5 份以上</span></label>
+          <label class="opt"><input type="radio" name="q7" value="1"><span>3–4 份</span></label>
+          <label class="opt"><input type="radio" name="q7" value="2"><span>1–2 份</span></label>
+          <label class="opt"><input type="radio" name="q7" value="3"><span>幾乎沒有，蔬果常常被略過</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-qid="q8" data-pillar="nutrition">
+        <div class="q-stem">Q8．過去一週，你吃外食、加工食品、或便利商店餐食的頻率大概是？</div>
+        <div class="q-hint">（含手搖飲、零食、泡麵、冷凍微波食品、速食）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q8" value="0"><span>一週少於 3 餐</span></label>
+          <label class="opt"><input type="radio" name="q8" value="1"><span>一週 4–7 餐</span></label>
+          <label class="opt"><input type="radio" name="q8" value="2"><span>一週 8–14 餐</span></label>
+          <label class="opt"><input type="radio" name="q8" value="3"><span>幾乎每餐</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-qid="q9" data-pillar="nutrition">
+        <div class="q-stem">Q9．過去兩週，你的進食節律大概是？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q9" value="0"><span>三餐規律，餓了才吃、飽了就停</span></label>
+          <label class="opt"><input type="radio" name="q9" value="1"><span>大致規律，偶爾跳餐或暴食</span></label>
+          <label class="opt"><input type="radio" name="q9" value="2"><span>常常跳過正餐、或半夜才吃</span></label>
+          <label class="opt"><input type="radio" name="q9" value="3"><span>常常一不吃就崩潰，或一吃就停不下來</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 支柱四 -->
+    <div class="pillar">
+      <div class="pillar-title">支柱四｜規律身體活動<span class="en">Physical Activity</span></div>
+
+      <div class="q" data-qid="q10" data-pillar="activity">
+        <div class="q-stem">Q10．過去一週，你累積做了多久「會讓自己有點喘、會出汗」的活動？</div>
+        <div class="q-hint">（快走、慢跑、騎車、跳舞、運動課、爬山、游泳都算）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q10" value="0"><span>150 分鐘以上 — 達到 WHO 建議</span></label>
+          <label class="opt"><input type="radio" name="q10" value="1"><span>60–149 分鐘</span></label>
+          <label class="opt"><input type="radio" name="q10" value="2"><span>1–59 分鐘</span></label>
+          <label class="opt"><input type="radio" name="q10" value="3"><span>完全沒有</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-qid="q11" data-pillar="activity">
+        <div class="q-stem">Q11．過去一週，你有沒有做任何「需要出力」的肌力活動？</div>
+        <div class="q-hint">（重訓、深蹲、伏地挺身、彈力帶、搬重物、提重的雜貨都算）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q11" value="0"><span>每週 2 次以上 — 達到 WHO 建議</span></label>
+          <label class="opt"><input type="radio" name="q11" value="1"><span>每週 1 次</span></label>
+          <label class="opt"><input type="radio" name="q11" value="2"><span>偶爾，每月幾次</span></label>
+          <label class="opt"><input type="radio" name="q11" value="3"><span>幾乎沒有</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-qid="q12" data-pillar="activity">
+        <div class="q-stem">Q12．工作日的時候，你平均一天坐著（含通勤、辦公、追劇）大概多少小時？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q12" value="0"><span>少於 5 小時</span></label>
+          <label class="opt"><input type="radio" name="q12" value="1"><span>5–8 小時</span></label>
+          <label class="opt"><input type="radio" name="q12" value="2"><span>8–11 小時</span></label>
+          <label class="opt"><input type="radio" name="q12" value="3"><span>超過 11 小時</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 支柱五 -->
+    <div class="pillar">
+      <div class="pillar-title">支柱五｜正向社會連結<span class="en">Positive Social Connections</span></div>
+
+      <div class="q" data-qid="q13" data-pillar="social">
+        <div class="q-stem">Q13．當你需要傾訴或求助時，你有把握能找到至少一個願意好好聽你說話的人嗎？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q13" value="0"><span>有，而且不只一個</span></label>
+          <label class="opt"><input type="radio" name="q13" value="1"><span>有一個，但有時候不太敢開口</span></label>
+          <label class="opt"><input type="radio" name="q13" value="2"><span>有人，但關係不深，會怕造成負擔</span></label>
+          <label class="opt"><input type="radio" name="q13" value="3"><span>想不到誰可以說</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-qid="q14" data-pillar="social">
+        <div class="q-stem">Q14．過去兩週，你有多常感到情緒低落、空虛，或對平常喜歡的事提不起興趣？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q14" value="0"><span>幾乎沒有</span></label>
+          <label class="opt"><input type="radio" name="q14" value="1"><span>有幾天</span></label>
+          <label class="opt"><input type="radio" name="q14" value="2"><span>一半以上的日子</span></label>
+          <label class="opt"><input type="radio" name="q14" value="3"><span>幾乎每天</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-qid="q15" data-pillar="social">
+        <div class="q-stem">Q15．過去一個月，你有多常與重要的人（家人、伴侶、好朋友）有「真的有交流到」的互動？</div>
+        <div class="q-hint">（不是已讀、聚會場面話，是真的聊到心裡的事）</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q15" value="0"><span>每週都有</span></label>
+          <label class="opt"><input type="radio" name="q15" value="1"><span>每兩週一次</span></label>
+          <label class="opt"><input type="radio" name="q15" value="2"><span>每月一次或更少</span></label>
+          <label class="opt"><input type="radio" name="q15" value="3"><span>幾乎沒有</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 支柱六 -->
+    <div class="pillar">
+      <div class="pillar-title">支柱六｜遠離有害物質<span class="en">Risky Substance Avoidance</span></div>
+
+      <div class="q" data-qid="q16" data-pillar="substance">
+        <div class="q-stem">Q16．過去一個月，你喝含酒精飲料的頻率大概是？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q16" value="0"><span>不喝，或每月 1–2 次</span></label>
+          <label class="opt"><input type="radio" name="q16" value="1"><span>每週 1–2 次</span></label>
+          <label class="opt"><input type="radio" name="q16" value="2"><span>每週 3–5 次</span></label>
+          <label class="opt"><input type="radio" name="q16" value="3"><span>幾乎每天</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-qid="q17" data-pillar="substance">
+        <div class="q-stem">Q17．過去一個月，你有沒有抽菸、用電子煙、或使用其他成癮性物質（含娛樂性藥物）？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q17" value="0"><span>完全沒有</span></label>
+          <label class="opt"><input type="radio" name="q17" value="1"><span>偶爾，社交場合才會</span></label>
+          <label class="opt"><input type="radio" name="q17" value="2"><span>每週幾次</span></label>
+          <label class="opt"><input type="radio" name="q17" value="3"><span>幾乎每天</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-qid="q18" data-pillar="substance">
+        <div class="q-stem">Q18．當你想放鬆、慶祝、或排解情緒時，你有多常依賴酒、菸、咖啡因、零食或購物？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q18" value="0"><span>幾乎不會，我有其他方法</span></label>
+          <label class="opt"><input type="radio" name="q18" value="1"><span>偶爾，壓力大的時候</span></label>
+          <label class="opt"><input type="radio" name="q18" value="2"><span>經常，已經變成習慣</span></label>
+          <label class="opt"><input type="radio" name="q18" value="3"><span>幾乎每天，少了它就不太對勁</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 附加題 -->
+    <div class="pillar">
+      <div class="pillar-title">改變準備度</div>
+
+      <div class="q" data-qid="q19" data-pillar="stage">
+        <div class="q-stem">Q19．看完這些題目，你目前對「做出一些改變」的感覺比較像哪一種？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q19" value="precontemplation"><span>我現在還沒想處理這些事</span></label>
+          <label class="opt"><input type="radio" name="q19" value="contemplation"><span>我有在想，但還沒準備好</span></label>
+          <label class="opt"><input type="radio" name="q19" value="preparation"><span>我已經在計畫，想要開始</span></label>
+          <label class="opt"><input type="radio" name="q19" value="action"><span>我已經在做了，想要做得更好</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-row">
+      <button class="btn" onclick="submitQuiz()">看看我的檢測結果 →</button>
+      <div class="submit-warn" id="submitWarn"></div>
+    </div>
+  </section>
+
+  <!-- ============ 結果頁 ============ -->
+  <section id="result" class="hidden">
+    <div id="resultCapture" class="result-card">
+      <div class="sub" style="font-size:13px;color:var(--ink-soft);letter-spacing:2px;">YOUR RESULT</div>
+      <h2>你的生活型態檢測結果</h2>
+
+      <div class="total" id="totalScore">0</div>
+      <div class="total-label">總分 / 54</div>
+
+      <div class="result-status" id="totalStatus"></div>
+
+      <div class="chart-box">
+        <canvas id="radarChart" height="320"></canvas>
+      </div>
+
+      <h3 style="color:var(--accent-deep);margin-top:30px;border-bottom:1px dashed var(--line);padding-bottom:8px;">六大支柱分項結果</h3>
+      <div id="pillarResults"></div>
+
+      <div id="alertBox"></div>
+
+      <div id="stageBox"></div>
+
+      <div class="footer-note">
+        花托心理保養空間 ｜ Well-being Companions<br/>
+        本檢測根據生活型態醫學六大支柱設計，僅供自我覺察參考，不取代醫療診斷。
+      </div>
+    </div>
+
+    <div class="actions-row">
+      <button class="btn" onclick="saveAsImage()">📷 儲存結果為圖片</button>
+      <button class="btn ghost" onclick="restartQuiz()">重新檢測</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// ============ 題目與支柱映射 ============
+const pillarMap = {
+  sleep:     { name: '修復性睡眠',   en: 'Restorative Sleep',       qs: ['q1','q2','q3'] },
+  stress:    { name: '壓力調節',     en: 'Stress Management',       qs: ['q4','q5','q6'] },
+  nutrition: { name: '全食物蔬食營養', en: 'Nutrition',              qs: ['q7','q8','q9'] },
+  activity:  { name: '規律身體活動',   en: 'Physical Activity',      qs: ['q10','q11','q12'] },
+  social:    { name: '正向社會連結',   en: 'Positive Social Connections', qs: ['q13','q14','q15'] },
+  substance: { name: '遠離有害物質',   en: 'Risky Substance Avoidance', qs: ['q16','q17','q18'] }
+};
+const pillarOrder = ['sleep','stress','nutrition','activity','social','substance'];
+
+// ============ 各支柱的回饋與本週小行動 ============
+const pillarFeedback = {
+  sleep: {
+    green:  { text: '你的睡眠系統運作得不錯。', action: '維持現在的作息，假日也別差太多。' },
+    yellow: { text: '偶爾有點難睡或睡不飽，可能跟壓力、螢幕、咖啡有關。', action: '睡前 1 小時把手機放到房間外。' },
+    orange: { text: '你的睡眠在加班。它沒有壞掉，只是需要被照顧。', action: '這週先固定「起床時間」，連假日也是。入睡時間會自己往前走。' },
+    red:    { text: '睡眠系統已經明顯耗損，影響到白天的功能。', action: '連續 7 天記錄入睡時間與夜醒次數。如果一週後沒有改善，建議找家醫科或睡眠門診。' }
+  },
+  stress: {
+    green:  { text: '你有不錯的壓力恢復力。', action: '維持你目前在做的放鬆習慣。' },
+    yellow: { text: '壓力偶爾會卡住你，但你還拉得回來。', action: '每天找一個 3 分鐘的「深呼吸空檔」（4 秒吸、4 秒停、6 秒吐）。' },
+    orange: { text: '你的壓力恢復系統在加班。', action: '這週安排一次 20 分鐘「不滑手機的散步」，連續做 5 天。' },
+    red:    { text: '壓力長期累積，可能已經影響睡眠與情緒。', action: '考慮和心理師或諮商師預約一次初談。一次不是承諾，是了解。' }
+  },
+  nutrition: {
+    green:  { text: '你的飲食結構符合生活型態醫學的建議方向。', action: '維持就好，不用追求完美。' },
+    yellow: { text: '整體還可以，但加工食品或跳餐偶爾會出現。', action: '每天加一份蔬菜，先不要動其他東西。' },
+    orange: { text: '飲食的彈性已經有點失衡。', action: '設定「一週 3 天自己準備至少一餐」的目標。便利商店便當 + 一份燙青菜也算。' },
+    red:    { text: '飲食結構長期失衡，可能影響代謝與情緒穩定。', action: '考慮找一次營養師諮詢。健保有給付，門檻比想像中低。' }
+  },
+  activity: {
+    green:  { text: '你已經達到 WHO 的活動建議。', action: '維持下去，加入一點變化（換種運動、加一點強度）。' },
+    yellow: { text: '有在動，但還沒達到建議量。', action: '這週多加 2 次 20 分鐘的快走，挑你最方便的時段。' },
+    orange: { text: '久坐與低活動已經是常態。', action: '從「每小時站起來 2 分鐘」開始。設鬧鐘，連續做 5 天。' },
+    red:    { text: '身體幾乎沒有被使用，這會影響睡眠、情緒、代謝。', action: '這週的唯一目標：穿上運動鞋走出門 10 分鐘，做 3 次。其他都不用想。' }
+  },
+  social: {
+    green:  { text: '你的支持系統很穩。', action: '記得主動回饋——支持是雙向的。' },
+    yellow: { text: '表面上有人，但深度互動偏少。', action: '這週主動約一個人吃飯或散步，不只用訊息。' },
+    orange: { text: '你比自己以為的更孤單一點。', action: '想一個你「想念但很久沒聯絡」的人，傳一句不需要回的訊息給他。' },
+    red:    { text: '社會連結明顯不足，這會放大其他支柱的負擔。', action: '考慮加入一個固定見面的場合（運動課、讀書會、宗教聚會都行）。連結需要場域。' }
+  },
+  substance: {
+    green:  { text: '你的物質使用在低風險範圍。', action: '維持現狀就好。' },
+    yellow: { text: '出現「用物質調節情緒」的訊號。', action: '觀察一週：每次想喝/抽/吃的時候，先問自己「我現在真正想要的是什麼？」' },
+    orange: { text: '物質已經是你的主要因應策略之一。', action: '把其中一項減量一半（例如咖啡從 3 杯減到 1.5 杯），其他不變，連續一週。' },
+    red:    { text: '物質依賴已經明顯影響日常。', action: '這不是意志力的問題。建議找成癮專科醫師或心理師，這是專業可以幫上忙的領域。' }
+  }
+};
+
+// ============ 改變準備度引導 ============
+const stageGuide = {
+  precontemplation: {
+    title: '🌱 你目前在「前思考期」',
+    body: '現在還沒想處理沒關係。改變不是必須馬上發生的事。或許可以先從「多了解一點」開始——讀一篇睡眠、營養、或壓力的文章，讓覺察先慢慢長出來。'
+  },
+  contemplation: {
+    title: '🌿 你目前在「思考期」',
+    body: '你已經看見了，這本身就是改變的開始。試著想：如果什麼都不改，一年後的你會在哪裡？如果開始一個小行動，又會差在哪？想清楚之後，比硬逼自己做更有用。'
+  },
+  preparation: {
+    title: '🌳 你目前在「準備期」',
+    body: '你已經準備好要動了。挑一個「最紅的支柱」開始，從上面的「本週小行動」選一件去做就好。一週後再回來看看自己的狀態。'
+  },
+  action: {
+    title: '🌲 你目前在「行動期」',
+    body: '你已經在路上了，這是最值得肯定的位置。記得：行動期最需要的不是更多努力，而是「不要放棄」的鞏固。給自己一個固定的回顧時間（例如每週日晚上 10 分鐘），看看哪些做到了、哪些可以微調。'
+  }
+};
+
+// ============ 總分判讀 ============
+function getTotalStatus(total) {
+  if (total <= 12) return { level: '整體穩定', text: '你的生活型態目前在穩定的狀態。找出分數最高的支柱，做點優化就好。' };
+  if (total <= 24) return { level: '部分支柱在發訊號', text: '大部分還可以，但有 1–2 個支柱正在邀請你多花點時間在自己身上。' };
+  if (total <= 36) return { level: '多支柱同時負荷', text: '不只一個支柱出現疲態，靠意志力撐著會越來越難。建議從「最紅的那一柱」先處理唷。' };
+  return { level: '整體系統警報', text: '你的身心系統已經承受太多。不是「想開點」就能解決的，是你的身體在求助。' };
+}
+
+// ============ 單支柱分級 ============
+function getPillarLevel(score) {
+  if (score <= 2) return 'green';
+  if (score <= 4) return 'yellow';
+  if (score <= 6) return 'orange';
+  return 'red';
+}
+const levelLabel = { green: '穩定', yellow: '提醒', orange: '關注', red: '警示' };
+const levelColor = { green: '#4CAF50', yellow: '#FFC42E', orange: '#FF8A3D', red: '#E63946' };
+
+// ============ 互動邏輯 ============
+function startQuiz() {
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  updateProgress();
+}
+
+// 監聽選項
+document.addEventListener('change', (e) => {
+  if (e.target.type === 'radio') {
+    // 更新 selected class
+    const name = e.target.name;
+    document.querySelectorAll(`input[name="${name}"]`).forEach(inp => {
+      inp.closest('.opt').classList.toggle('selected', inp.checked);
+    });
+    updateProgress();
+  }
+});
+
+function updateProgress() {
+  let answered = 0;
+  for (let i = 1; i <= 19; i++) {
+    if (document.querySelector(`input[name="q${i}"]:checked`)) answered++;
+  }
+  document.getElementById('progressFill').style.width = (answered / 19 * 100) + '%';
+  document.getElementById('progressText').textContent = `${answered} / 19 題`;
+}
+
+function submitQuiz() {
+  // 檢查是否全部回答
+  const unanswered = [];
+  for (let i = 1; i <= 19; i++) {
+    if (!document.querySelector(`input[name="q${i}"]:checked`)) {
+      unanswered.push(i);
+    }
+  }
+  if (unanswered.length > 0) {
+    document.getElementById('submitWarn').textContent =
+      `還有 ${unanswered.length} 題沒有作答（Q${unanswered.join(', Q')}），請完成後再送出。`;
+    // 滾動到第一題未答
+    const firstUnanswered = document.querySelector(`[data-qid="q${unanswered[0]}"]`);
+    if (firstUnanswered) firstUnanswered.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  // 計算分數
+  const scores = {};
+  let total = 0;
+  for (const p of pillarOrder) {
+    scores[p] = 0;
+    for (const q of pillarMap[p].qs) {
+      const v = parseInt(document.querySelector(`input[name="${q}"]:checked`).value);
+      scores[p] += v;
+      total += v;
+    }
+  }
+
+  const stage = document.querySelector('input[name="q19"]:checked').value;
+  const q14Score = parseInt(document.querySelector('input[name="q14"]:checked').value);
+
+  renderResult(scores, total, stage, q14Score);
+}
+
+function renderResult(scores, total, stage, q14Score) {
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // 總分
+  document.getElementById('totalScore').textContent = total;
+  const status = getTotalStatus(total);
+  document.getElementById('totalStatus').innerHTML =
+    `<strong>${status.level}</strong><br/>${status.text}`;
+
+  // 雷達圖
+  renderRadar(scores);
+
+  // 各支柱詳細結果（依分數高到低排序）
+  const sorted = pillarOrder.slice().sort((a, b) => scores[b] - scores[a]);
+  const container = document.getElementById('pillarResults');
+  container.innerHTML = '';
+  for (const p of sorted) {
+    const score = scores[p];
+    const level = getPillarLevel(score);
+    const fb = pillarFeedback[p][level];
+    const card = document.createElement('div');
+    card.className = `pillar-result lvl-${level}`;
+    card.innerHTML = `
+      <div class="pillar-result-head">
+        <div class="level-dot ${level}"></div>
+        <div class="pillar-result-name">${pillarMap[p].name}</div>
+        <div class="pillar-result-score lvl-${level}">${score} / 9 · ${levelLabel[level]}</div>
+      </div>
+      <div class="pillar-result-feedback">${fb.text}</div>
+      <div class="pillar-result-action">🌱 本週小行動：${fb.action}</div>
+    `;
+    container.appendChild(card);
+  }
+
+  // 警示題機制 (Q14 >= 2)
+  const alertBox = document.getElementById('alertBox');
+  if (q14Score >= 2) {
+    alertBox.innerHTML = `
+      <div class="alert-box">
+        <h3>💛 想停下來多陪你一下</h3>
+        <p>你在情緒這一題的回答，讓我們想停下來多陪你一下。</p>
+        <p>過去兩週感到低落超過一半的日子，這是個值得被認真聽見的訊號。這正是在說你身上的負擔可能比想像中的更重。</p>
+        <p style="margin-top:10px;"><strong>台灣有幾個免費、保密的管道，可以馬上用：</strong></p>
+        <ul>
+          <li><strong>安心專線 1925</strong>（24 小時免費）</li>
+          <li><strong>張老師 1980</strong></li>
+          <li><strong>生命線 1995</strong></li>
+        </ul>
+      </div>
+    `;
+  } else {
+    alertBox.innerHTML = '';
+  }
+
+  // 改變準備度引導
+  const sg = stageGuide[stage];
+  document.getElementById('stageBox').innerHTML = `
+    <div class="stage-box">
+      <h3>${sg.title}</h3>
+      <p>${sg.body}</p>
+    </div>
+  `;
+}
+
+function renderRadar(scores) {
+  const ctx = document.getElementById('radarChart').getContext('2d');
+  if (window._radarChart) window._radarChart.destroy();
+
+  const labels = pillarOrder.map(p => pillarMap[p].name);
+  const data = pillarOrder.map(p => scores[p]);
+  const pointColors = pillarOrder.map(p => levelColor[getPillarLevel(scores[p])]);
+
+  window._radarChart = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: '支柱負荷分數',
+        data: data,
+        backgroundColor: 'rgba(185, 136, 86, 0.22)',
+        borderColor: '#B98856',
+        borderWidth: 2.5,
+        pointBackgroundColor: pointColors,
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2,
+        pointRadius: 6,
+        pointHoverRadius: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => `${ctx.label}：${ctx.raw} / 9 分`
+          }
+        }
+      },
+      scales: {
+        r: {
+          beginAtZero: true,
+          min: 0,
+          max: 9,
+          ticks: {
+            stepSize: 3,
+            color: '#6E6358',
+            backdropColor: 'transparent',
+            font: { size: 11 }
+          },
+          grid: { color: '#E6DCC8' },
+          angleLines: { color: '#E6DCC8' },
+          pointLabels: {
+            color: '#3C342B',
+            font: { size: 13, weight: '600' }
+          }
+        }
+      }
+    }
+  });
+}
+
+function saveAsImage() {
+  const node = document.getElementById('resultCapture');
+  // 暫時把背景變實色，避免截圖時有空白
+  const originalBg = document.body.style.background;
+  document.body.style.background = '#F5EFE4';
+
+  html2canvas(node, {
+    backgroundColor: '#FFFCF5',
+    scale: 2,
+    useCORS: true,
+    logging: false
+  }).then(canvas => {
+    document.body.style.background = originalBg;
+    const link = document.createElement('a');
+    const today = new Date();
+    const ymd = `${today.getFullYear()}${String(today.getMonth()+1).padStart(2,'0')}${String(today.getDate()).padStart(2,'0')}`;
+    link.download = `花托生活型態自我檢測_${ymd}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }).catch(err => {
+    document.body.style.background = originalBg;
+    alert('圖片儲存失敗，請改用螢幕截圖：' + err.message);
+  });
+}
+
+function restartQuiz() {
+  // 清空所有選項
+  document.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+  document.querySelectorAll('.opt.selected').forEach(o => o.classList.remove('selected'));
+  document.getElementById('submitWarn').textContent = '';
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('intro').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  updateProgress();
+}
+</script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
